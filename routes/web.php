@@ -1,15 +1,10 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return View('Home');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('about', function () {
-    return view('About');
-})->name('about');
+Route::get('about', [HomeController::class,'index'])->name('about');
 
-Route::get('contact', function () {
-    return view('Contact');
-})->name('contact');
+Route::get('contact', [HomeController::class,'index'])->name('contact');
