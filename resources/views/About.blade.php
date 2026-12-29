@@ -9,5 +9,9 @@
     <h1>
         About
     </h1>
+    <nav>
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('contact') }}">Contact</a>
+    </nav>
 </body>
 </html>

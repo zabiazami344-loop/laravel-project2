@@ -16,4 +16,22 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_navigation_links_point_to_existing_pages(): void
+    {
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('href="'.route('home').'"', false)
+            ->assertSee('href="'.route('contact').'"', false);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('href="'.route('about').'"', false)
+            ->assertSee('href="'.route('contact').'"', false);
+
+        $this->get(route('contact'))
+            ->assertOk()
+            ->assertSee('href="'.route('about').'"', false)
+            ->assertSee('href="'.route('home').'"', false);
+    }
 }
