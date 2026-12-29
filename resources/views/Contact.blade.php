@@ -7,10 +7,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
 </head>
 <body>
-    <h1>
-        Contact
-    </h1>
-    <a href="{{ route('about') }}">About</a>
-    <a href="{{ route('home') }}">Home</a>
+    @include('layouts.navbar')
 </body>
 </html>
