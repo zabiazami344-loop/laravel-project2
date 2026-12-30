@@ -24,11 +24,11 @@
                     <div class="card-body p-3">
 
                         <!-- Note Form -->
-                        <form action="{{ route('note.save') }}" method="POST">
-
-
+                        <form action="{{ isset($note) ? route('note.update', $note) : route('note.save') }}" method="POST">
                             @csrf
-
+                            @if(isset($note))
+                                @method('PUT')
+                            @endif
 
                             <div class="row align-items-end">
 
@@ -41,20 +41,26 @@
                                         type="text"
                                         name="note"
                                         id="note"
-                                        class="form-control"
+                                        class="form-control @error('note') is-invalid @enderror"
                                         placeholder="Enter your note"
+                                        value="{{ old('note', $note->note ?? '') }}"
                                         required>
-                                    </input>
+                                    @error('note')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
 
                                 <div class="col-md-2 mb-3">
                                     <button type="submit"
                                         class="btn btn-success w-100">
-                                        Save
+                                        {{ isset($note) ? 'Update' : 'Save' }}
                                     </button>
                                 </div>
 
                             </div>
+                            @if(isset($note))
+                                <a href="{{ route('home') }}" class="btn btn-link text-decoration-none p-0">Cancel edit</a>
+                            @endif
                         </form>
 
                         <hr>
@@ -76,13 +82,17 @@
                                         <td>{{ $note->note }}</td>
 
                                         <td>
-                                            <a href="#" class="text-danger text-decoration-none">
-                                                Delete
-                                            </a>
+                                            <form action="{{ route('note.delete', $note) }}" method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-link text-danger text-decoration-none p-0 align-baseline">
+                                                    Delete
+                                                </button>
+                                            </form>
 
                                             |
 
-                                            <a href="#" class="text-primary text-decoration-none">
+                                            <a href="{{ route('edit', ['note' => $note->id]) }}" class="text-primary text-decoration-none">
                                                 Edit
                                             </a>
                                         </td>

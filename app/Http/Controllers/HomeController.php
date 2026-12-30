@@ -27,4 +27,34 @@ class HomeController extends Controller
         return redirect()->route('home')
             ->with('success', 'Note saved successfully!');
     }
+
+    public function edit(Note $note)
+    {
+        return view('Home', [
+            'notes' => Note::all(),
+            'data' => 'Home',
+            'note' => $note,
+        ]);
+    }
+
+    public function update(Request $request, Note $note)
+    {
+        $validated = $request->validate([
+            'note' => 'required|string|max:255',
+        ]);
+
+        $note->update($validated);
+
+        return redirect()->route('home')
+            ->with('success', 'Note updated successfully!');
+    }
+
+    public function destroy(Note $note)
+    {
+        $note->delete();
+
+        return redirect()->route('home')
+            ->with('success', 'Note deleted successfully!');
+    }
+
 }
