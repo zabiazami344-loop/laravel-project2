@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\HomeController;
@@ -5,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('about', [HomeController::class,'index'])->name('about');
+Route::post('/save', [HomeController::class, 'save'])->name('note.save');
 
-Route::get('contact', [HomeController::class,'index'])->name('contact');
+Route::view('/about', 'About')->name('about');
+
+Route::get('/contact', [HomeController::class, 'index'])->name('contact');

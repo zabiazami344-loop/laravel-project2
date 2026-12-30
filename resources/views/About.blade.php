@@ -8,5 +8,6 @@
 </head>
 <body>
     @include('layouts.navbar')
+    <h1>About</h1>
 </body>
 </html>

@@ -21,6 +21,7 @@ class ExampleTest extends TestCase
     {
         $this->get(route('about'))
             ->assertOk()
+            ->assertSee('<h1>About</h1>', false)
             ->assertSee('href="'.route('home').'"', false)
             ->assertSee('href="'.route('contact').'"', false);
 
