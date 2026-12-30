@@ -9,9 +9,6 @@
 </head>
 
 <body>
-    @include('layouts.navbar')
-
-    <h1>Home</h1>
 
 
 
