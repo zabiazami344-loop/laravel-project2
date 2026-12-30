@@ -9,7 +9,9 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('Home');
+        return view('Home', [
+            'notes' => Note::all(),
+        ]);
     }
 
     public function save(Request $request)

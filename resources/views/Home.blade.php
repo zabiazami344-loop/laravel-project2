@@ -71,8 +71,9 @@
                                 </thead>
 
                                 <tbody>
+                                    @foreach ($notes as $note)
                                     <tr>
-                                        <td>Test</td>
+                                        <td>{{ $note->note }}</td>
 
                                         <td>
                                             <a href="#" class="text-danger text-decoration-none">
@@ -86,6 +87,7 @@
                                             </a>
                                         </td>
                                     </tr>
+                                    @endforeach
                                 </tbody>
 
                             </table>
